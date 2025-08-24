@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Character Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    textarea {
+      width: 300px;
+      height: 120px;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #4CAF50;
+    }
+    .counter {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+    .highlight {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Live Character Counter</h2>
+  <textarea id="myTextarea" placeholder="Type something..."></textarea>
+  <div class="counter">Characters: <span id="charCount" class="highlight">0</span></div>
+
+  <script>
+    const textarea = document.getElementById("myTextarea");
+    const charCount = document.getElementById("charCount");
+
+    textarea.addEventListener("input", () => {
+      charCount.textContent = textarea.value.length;
+    });
+  </script>
+
+</body>
+</html>

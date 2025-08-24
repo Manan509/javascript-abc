@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Product Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    h2 {
+      color: #333;
+    }
+    select {
+      padding: 8px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    .product {
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+      background: #f9f9f9;
+      transition: transform 0.2s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+      border-color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Dynamic Product Filter</h2>
+
+  <label for="filter">Filter by Category: </label>
+  <select id="filter">
+    <option value="all">All</option>
+    <option value="shoes">Shoes</option>
+    <option value="shirts">Shirts</option>
+    <option value="gadgets">Gadgets</option>
+  </select>
+
+  <div class="product-list" id="productList">
+    <div class="product" data-category="shoes">Running Shoes</div>
+    <div class="product" data-category="shoes">Casual Sneakers</div>
+    <div class="product" data-category="shirts">Formal Shirt</div>
+    <div class="product" data-category="shirts">Casual T-Shirt</div>
+    <div class="product" data-category="gadgets">Smartphone</div>
+    <div class="product" data-category="gadgets">Wireless Earbuds</div>
+    <div class="product" data-category="gadgets">Smartwatch</div>
+  </div>
+
+  <script>
+    const filterDropdown = document.getElementById("filter");
+    const products = document.querySelectorAll(".product");
+
+    filterDropdown.addEventListener("change", () => {
+      const selected = filterDropdown.value;
+
+      products.forEach(product => {
+        if (selected === "all" || product.dataset.category === selected) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
